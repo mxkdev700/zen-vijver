@@ -29,12 +29,14 @@ jobs:
       - name: Build Angular App
         run: ./node_modules/.bin/ng build --configuration production
 
-      - name: Deploy to mijn.host via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+      # mijn.host recommends SFTP (port 22). Plain FTP often fails from GitHub with ECONNRESET on the data socket.
+      - name: Deploy to mijn.host via SFTP
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:
           server: ${{ secrets.MIJNHOST_FTP_SERVER }}
           username: ${{ secrets.MIJNHOST_FTP_USERNAME }}
           password: ${{ secrets.MIJNHOST_FTP_PASSWORD }}
-          local-dir: dist/ponds-website/browser/
-          server-dir: ${{ secrets.MIJNHOST_FTP_SERVER_DIR }}
-          dangerous-clean-slate: false
+          port: 22
+          local_path: './dist/ponds-website/browser/*'
+          remote_path: ${{ secrets.MIJNHOST_FTP_SERVER_DIR }}
+          sftpArgs: '-o StrictHostKeyChecking=no'

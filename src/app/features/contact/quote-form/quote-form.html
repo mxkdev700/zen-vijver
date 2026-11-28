@@ -53,9 +53,14 @@
   </div>
 
   <div class="form-actions">
-    <zen-button type="submit" variant="secondary">
-      {{ 'QUOTE.FORM.SUBMIT' | translate }}
+    <zen-button type="submit" variant="secondary" [disabled]="sending()">
+      {{ (sending() ? 'QUOTE.FORM.SUBMITTING' : 'QUOTE.FORM.SUBMIT') | translate }}
     </zen-button>
+    @if (submitFailed()) {
+      <p class="text-regular-small form-error mb-0" role="alert">
+        {{ 'QUOTE.FORM.ERRORS.SUBMIT' | translate }}
+      </p>
+    }
   </div>
 </form>
 

@@ -187,6 +187,7 @@
       "LOCATION": "Ort / Region",
       "DETAILS": "Projektdetails",
       "SUBMIT": "Angebot anfordern",
+      "SUBMITTING": "Wird gesendet…",
       "SUCCESS_TITLE": "Danke!",
       "SUCCESS": "Wir melden uns bald zu Ihrem Angebot.",
       "SUCCESS_CLOSE": "Schließen",
@@ -195,7 +196,8 @@
         "EMAIL": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
         "PHONE": "Bitte geben Sie eine gültige Telefonnummer ein.",
         "EMAIL_OR_PHONE": "Bitte geben Sie mindestens eine E-Mail-Adresse oder Telefonnummer an.",
-        "DETAILS": "Bitte geben Sie mindestens 10 Zeichen an Details an."
+        "DETAILS": "Bitte geben Sie mindestens 10 Zeichen an Details an.",
+        "SUBMIT": "Senden fehlgeschlagen. Bitte versuchen Sie es später erneut oder mailen Sie uns an info@zenvijver.nl."
       }
     }
   }

@@ -4,6 +4,13 @@
 
 .form-actions {
   margin-top: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.form-error {
+  color: #b42318;
 }
 
 .success-modal {

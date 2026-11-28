@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
+import { QuoteRequestService } from '../../../core/services/quote-request/quote-request.service';
 import { Button } from '../../../shared/components/button/button';
 import { emailOrPhoneValidator } from '../../../shared/validators/email-or-phone/email-or-phone.validator';
 import { phoneValidator } from '../../../shared/validators/phone.validator';
@@ -21,9 +22,12 @@ import { phoneValidator } from '../../../shared/validators/phone.validator';
 export class QuoteForm {
   private readonly fb = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly quoteRequest = inject(QuoteRequestService);
 
   readonly submitted = signal(false);
   readonly submitSuccess = signal(false);
+  readonly submitFailed = signal(false);
+  readonly sending = signal(false);
 
   readonly projectTypes = [
     { value: 'garden-pond', labelKey: 'QUOTE.TYPES.GARDEN' },
@@ -61,15 +65,28 @@ export class QuoteForm {
 
   onSubmit(): void {
     this.submitted.set(true);
-    if (this.form.invalid) {
+    this.submitFailed.set(false);
+
+    if (this.form.invalid || this.sending()) {
       this.form.markAllAsTouched();
       return;
     }
 
-    console.info('Quote form payload', this.form.getRawValue());
-    this.submitSuccess.set(true);
-    this.form.reset();
-    this.submitted.set(false);
+    const payload = this.form.getRawValue();
+    this.sending.set(true);
+
+    this.quoteRequest.submit(payload).subscribe({
+      next: () => {
+        this.sending.set(false);
+        this.submitSuccess.set(true);
+        this.form.reset();
+        this.submitted.set(false);
+      },
+      error: () => {
+        this.sending.set(false);
+        this.submitFailed.set(true);
+      },
+    });
   }
 
   closeSuccess(): void {

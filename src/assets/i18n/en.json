@@ -187,6 +187,7 @@
       "LOCATION": "City / region",
       "DETAILS": "Project details",
       "SUBMIT": "Request a quote",
+      "SUBMITTING": "Sending…",
       "SUCCESS_TITLE": "Thank you!",
       "SUCCESS": "We will contact you shortly about your quote.",
       "SUCCESS_CLOSE": "Close",
@@ -195,7 +196,8 @@
         "EMAIL": "Please enter a valid email address.",
         "PHONE": "Please enter a valid phone number.",
         "EMAIL_OR_PHONE": "Please provide at least an email address or phone number.",
-        "DETAILS": "Please provide at least 10 characters of details."
+        "DETAILS": "Please provide at least 10 characters of details.",
+        "SUBMIT": "Sending failed. Please try again later or email us at info@zenvijver.nl."
       }
     }
   }

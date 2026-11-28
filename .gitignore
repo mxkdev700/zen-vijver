@@ -45,3 +45,8 @@ Thumbs.db
 
 # Local tooling
 .tools/
+
+# Server mail secrets (copy from config.example.php on deploy)
+/public/api/config.php
+/dist/api/config.php
+

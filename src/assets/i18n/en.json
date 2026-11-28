@@ -187,7 +187,9 @@
       "LOCATION": "City / region",
       "DETAILS": "Project details",
       "SUBMIT": "Request a quote",
-      "SUCCESS": "Thank you! We will contact you shortly about your quote.",
+      "SUCCESS_TITLE": "Thank you!",
+      "SUCCESS": "We will contact you shortly about your quote.",
+      "SUCCESS_CLOSE": "Close",
       "ERRORS": {
         "NAME": "Please enter a valid name.",
         "EMAIL": "Please enter a valid email address.",

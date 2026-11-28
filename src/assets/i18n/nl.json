@@ -187,7 +187,9 @@
       "LOCATION": "Plaats / regio",
       "DETAILS": "Projectdetails",
       "SUBMIT": "Offerte aanvragen",
-      "SUCCESS": "Bedankt! Wij nemen spoedig contact op over uw offerte.",
+      "SUCCESS_TITLE": "Bedankt!",
+      "SUCCESS": "Wij nemen spoedig contact op over uw offerte.",
+      "SUCCESS_CLOSE": "Sluiten",
       "ERRORS": {
         "NAME": "Vul een geldige naam in.",
         "EMAIL": "Vul een geldig e-mailadres in.",

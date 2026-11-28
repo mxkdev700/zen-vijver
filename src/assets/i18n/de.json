@@ -187,7 +187,9 @@
       "LOCATION": "Ort / Region",
       "DETAILS": "Projektdetails",
       "SUBMIT": "Angebot anfordern",
-      "SUCCESS": "Danke! Wir melden uns bald zu Ihrem Angebot.",
+      "SUCCESS_TITLE": "Danke!",
+      "SUCCESS": "Wir melden uns bald zu Ihrem Angebot.",
+      "SUCCESS_CLOSE": "Schließen",
       "ERRORS": {
         "NAME": "Bitte geben Sie einen gültigen Namen ein.",
         "EMAIL": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",

@@ -1,4 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  effect,
+  HostListener,
+  inject,
+  signal,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Button } from '../../../shared/components/button/button';
@@ -13,6 +20,7 @@ import { phoneValidator } from '../../../shared/validators/phone.validator';
 })
 export class QuoteForm {
   private readonly fb = inject(FormBuilder);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly submitted = signal(false);
   readonly submitSuccess = signal(false);
@@ -37,6 +45,16 @@ export class QuoteForm {
     { validators: [emailOrPhoneValidator()] },
   );
 
+  constructor() {
+    effect(() => {
+      document.body.style.overflow = this.submitSuccess() ? 'hidden' : '';
+    });
+
+    this.destroyRef.onDestroy(() => {
+      document.body.style.overflow = '';
+    });
+  }
+
   get controls() {
     return this.form.controls;
   }
@@ -52,5 +70,16 @@ export class QuoteForm {
     this.submitSuccess.set(true);
     this.form.reset();
     this.submitted.set(false);
+  }
+
+  closeSuccess(): void {
+    this.submitSuccess.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.submitSuccess()) {
+      this.closeSuccess();
+    }
   }
 }

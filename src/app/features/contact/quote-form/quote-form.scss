@@ -5,3 +5,60 @@
 .form-actions {
   margin-top: 1.25rem;
 }
+
+.success-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  animation: av-fade-up 0.28s ease;
+}
+
+.success-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--zen-primary) 48%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.success-modal-panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 26rem);
+  padding: 1.75rem 1.5rem 1.5rem;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  box-shadow: var(--av-shadow-soft);
+}
+
+.success-modal-icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 999px;
+  background: var(--zen-secondary-soft);
+  color: var(--zen-secondary);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.success-modal-title {
+  margin: 0;
+  color: var(--zen-primary);
+}
+
+.success-modal-text {
+  margin: 0;
+  max-width: 22rem;
+  line-height: 1.6;
+  color: var(--zen-ink);
+}

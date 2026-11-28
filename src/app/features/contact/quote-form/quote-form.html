@@ -57,10 +57,36 @@
       {{ 'QUOTE.FORM.SUBMIT' | translate }}
     </zen-button>
   </div>
-
-  @if (submitSuccess()) {
-    <div class="alert alert-success mt-3 mb-0" role="status">
-      {{ 'QUOTE.FORM.SUCCESS' | translate }}
-    </div>
-  }
 </form>
+
+@if (submitSuccess()) {
+  <div
+    class="success-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="quote-success-title"
+    aria-describedby="quote-success-text"
+  >
+    <button
+      type="button"
+      class="success-modal-backdrop"
+      aria-label="{{ 'QUOTE.FORM.SUCCESS_CLOSE' | translate }}"
+      (click)="closeSuccess()"
+    ></button>
+
+    <div class="success-modal-panel surface-panel">
+      <div class="success-modal-icon" aria-hidden="true">
+        <i class="bi bi-check-circle-fill"></i>
+      </div>
+      <h2 id="quote-success-title" class="text-title-tiny success-modal-title">
+        {{ 'QUOTE.FORM.SUCCESS_TITLE' | translate }}
+      </h2>
+      <p id="quote-success-text" class="text-regular-medium success-modal-text">
+        {{ 'QUOTE.FORM.SUCCESS' | translate }}
+      </p>
+      <zen-button variant="primary" (pressed)="closeSuccess()">
+        {{ 'QUOTE.FORM.SUCCESS_CLOSE' | translate }}
+      </zen-button>
+    </div>
+  </div>
+}

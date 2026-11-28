@@ -29,14 +29,23 @@ jobs:
       - name: Build Angular App
         run: ./node_modules/.bin/ng build --configuration production
 
-      # mijn.host recommends SFTP (port 22). Plain FTP often fails from GitHub with ECONNRESET on the data socket.
+      # FTP accounts on mijn.host usually allow the SFTP subsystem, but not SSH shell/SCP.
+      # Use lftp over SFTP so deploy does not need "exec" on the server.
       - name: Deploy to mijn.host via SFTP
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
-        with:
-          server: ${{ secrets.MIJNHOST_FTP_SERVER }}
-          username: ${{ secrets.MIJNHOST_FTP_USERNAME }}
-          password: ${{ secrets.MIJNHOST_FTP_PASSWORD }}
-          port: 22
-          local_path: './dist/ponds-website/browser/*'
-          remote_path: ${{ secrets.MIJNHOST_FTP_SERVER_DIR }}
-          sftpArgs: '-o StrictHostKeyChecking=no'
+        env:
+          MIJNHOST_FTP_SERVER: ${{ secrets.MIJNHOST_FTP_SERVER }}
+          MIJNHOST_FTP_USERNAME: ${{ secrets.MIJNHOST_FTP_USERNAME }}
+          MIJNHOST_FTP_PASSWORD: ${{ secrets.MIJNHOST_FTP_PASSWORD }}
+          MIJNHOST_FTP_SERVER_DIR: ${{ secrets.MIJNHOST_FTP_SERVER_DIR }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lftp
+          REMOTE_DIR="${MIJNHOST_FTP_SERVER_DIR:-./}"
+          lftp <<EOF
+          set sftp:auto-confirm yes
+          set net:timeout 30
+          set net:max-retries 2
+          open -u "$MIJNHOST_FTP_USERNAME","$MIJNHOST_FTP_PASSWORD" sftp://$MIJNHOST_FTP_SERVER
+          mirror -R --verbose --parallel=2 dist/ponds-website/browser/ $REMOTE_DIR
+          bye
+          EOF
